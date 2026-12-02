@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YmiRa – Learning for everyone</title>
+<style>
+:root{--bg:#f6f4ee;--fg:#1d2433;--card:#fff;--mut:#667085;--ac:#5b5bd6;--ac2:#e8e8fb;--bd:#e3e0d6;--ok:#1f8a5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161f;--fg:#ecebf5;--card:#1d2030;--mut:#9aa0b5;--ac:#8d8df0;--ac2:#2a2d48;--bd:#2d3148;--ok:#4cc38a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161f;--fg:#ecebf5;--card:#1d2030;--mut:#9aa0b5;--ac:#8d8df0;--ac2:#2a2d48;--bd:#2d3148;--ok:#4cc38a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:820px;margin:auto}
+h1{margin:0;font-size:26px;letter-spacing:-.5px}h1 span{color:var(--ac)}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+nav{display:flex;gap:6px;max-width:820px;margin:8px auto;padding:0 16px;overflow-x:auto}
+nav button{flex:1;white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:10px 12px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:820px;margin:auto;padding:8px 16px 40px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input[type=text]{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px}
+button.b{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+button.g{border:1px solid var(--bd);background:var(--ac2);color:var(--fg);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+#log{height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.m{padding:9px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:15px}
+.u{align-self:flex-end;background:var(--ac);color:#fff}.a{align-self:flex-start;background:var(--ac2)}
+canvas{width:100%;display:block;border-radius:14px;background:#0d1020;touch-action:none}
+.cv{position:relative}.cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+.cv canvas{position:relative;background:transparent}.cv.dark canvas{background:#0d1020}
+.info{color:var(--mut);font-size:14px;margin:8px 2px 0;min-height:22px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--ac)}
+.fb{padding:10px 12px;border-radius:12px;background:var(--ac2);margin-top:8px}
+.dots{display:flex;gap:6px;margin:6px 0}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}.dots i.d{background:var(--ok)}
+label{font-size:13px;color:var(--mut)}input[type=range]{width:110px}
+small{color:var(--mut)}
+</style></head><body>
+<header><h1>Ymi<span>R</span>a</h1><p>Education that adapts to you — not the other way around.</p></header>
+<nav id="nav"><button data-t="ai" class="on">🤝 Companion</button><button data-t="ar">🔬 AR Lab</button><button data-t="vr">🪐 VR World</button><button data-t="ls">🌱 Life Skills</button></nav>
+<main>
+<section class="pane on" id="ai">
+ <div class="card"><div class="row"><select id="lang"><option>English</option><option>Tamil (தமிழ்)</option><option>Hindi (हिन्दी)</option><option>Spanish</option><option>Indonesian</option></select>
+ <select id="sty"><option>Visual examples</option><option>Storytelling</option><option>Real-life situations</option><option>Step by step</option></select>
+ <select id="lvl"><option>school</option><option>college</option></select></div>
+ <p class="info">Ask the same question ten times — no judgement, ever. Your questions go to YmiRa’s hosted AI and aren’t saved by this starter.</p>
+ <div id="log"><div class="m a">Hi, I’m your learning companion. What would you like to understand today? If something doesn’t make sense, that’s on the explanation, not on you. 🤍</div></div>
+ <div class="row" style="margin:8px 0"><button class="g" data-q="I’m still confused. Please explain it differently.">I’m confused</button><button class="g" data-q="Explain that with a short story.">Use a story</button><button class="g" data-q="Give me one practice question, then explain my mistakes kindly.">Quiz me</button></div>
+ <div class="row"><input type="text" id="inp" placeholder="Type a topic or question…" style="flex:1;min-width:160px"><button class="b" id="send">Ask</button></div></div>
+</section>
+<section class="pane" id="ar">
+ <div class="card"><div class="row"><select id="mod"><option value="0">Human heart</option><option value="1">Solar system</option><option value="2">Water molecule</option></select><button class="g" id="cam">📷 Camera view</button><small>Drag to rotate</small></div>
+ <div class="cv dark" id="arw" style="margin-top:10px"><video id="vid" playsinline muted hidden></video><canvas id="arc" height="340"></canvas></div>
+ <p class="info" id="arinfo"></p></div>
+</section>
+<section class="pane" id="vr">
+ <div class="card"><div class="row"><button class="g" id="st">🥽 Cardboard mode</button><button class="g" id="mo">📱 Use motion</button><small>Drag to look around. Face a glowing marker to learn.</small></div>
+ <canvas id="vrc" height="340" style="margin-top:10px"></canvas><p class="info" id="vrinfo">You are standing on Mars. Look around.</p></div>
+</section>
+<section class="pane" id="ls">
+ <div class="card"><div class="row"><select id="sc"></select>
+ <label>Brightness <input type="range" id="br" min="50" max="100" value="100"></label>
+ <label>Complexity <input type="range" id="cx" min="1" max="3" value="2"></label>
+ <label><input type="checkbox" id="snd"> Read aloud</label></div></div>
+ <div class="card" id="sim"></div>
+ <small>Calm, repeatable practice. No timers, no failing — try as many times as you like.</small>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+$("#nav").onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b===e.target));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===t));if(t==="vr")sizeVR()};
+
+/* ---------- AI companion ---------- */
+const hist=[];let busy=false;
+function bubble(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#log").appendChild(d);$("#log").scrollTop=1e9;return d}
+async function ask(q){
+ if(busy||!q.trim())return;busy=true;bubble("u",q);hist.push({role:"user",content:q});$("#inp").value="";
+ while(hist.length>12)hist.shift();
+ const out=bubble("a","Thinking…");
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    messages:hist,
+    language:{"English":"en","Tamil (தமிழ்)":"ta","Hindi (हिन्दी)":"hi","Spanish":"es","Indonesian":"id"}[$("#lang").value],
+    style:{"Visual examples":"visual","Storytelling":"story","Real-life situations":"real-life","Step by step":"step-by-step"}[$("#sty").value],
+    level:$("#lvl").value
+   })
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.detail||"The learning model is unavailable.");
+  out.textContent=data.answer;hist.push({role:"assistant",content:data.answer});
+  while(hist.length>12)hist.shift();
+ }catch(e){out.textContent=e.message||"I couldn’t reach the AI just now. Please try again in a moment.";hist.pop()}
+ busy=false}
+$("#send").onclick=()=>ask($("#inp").value);$("#inp").onkeydown=e=>{if(e.key==="Enter")ask($("#inp").value)};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));
+
+/* ---------- AR Lab (3D viewer) ---------- */
+const arc=$("#arc"),ax=arc.getContext("2d");let rx=.3,ry=0,drag=false,lx=0,ly=0,auto=true;
+function fit(c,h){const w=c.parentElement.clientWidth||600;const d=devicePixelRatio||1;c.width=w*d;c.height=h*d;c.style.height=h+"px";c.getContext("2d").setTransform(d,0,0,d,0,0);return w}
+function P(p,rx,ry,s,cx,cy){let[x,y,z]=p,c=Math.cos(ry),n=Math.sin(ry),x1=x*c+z*n,z1=-x*n+z*c;c=Math.cos(rx);n=Math.sin(rx);const y1=y*c-z1*n,z2=y*n+z1*c,f=1/(1+z2*.12);return[cx+x1*s*f,cy+y1*s*f,z2,f]}
+const INFO=["Four chambers pump blood in two loops: right side to the lungs, left side to the body. Watch it beat.","The planets orbit the Sun at different speeds — inner planets finish a year much faster.","Water is bent: one oxygen (red) and two hydrogen (white) atoms at about 104.5°."];
+const PL=[["Mercury",.9,.07,"#b5b5b5",.5],["Venus",1.3,.1,"#e8c27a",.38],["Earth",1.75,.1,"#4a90e2",.3],["Mars",2.15,.08,"#e0643c",.24],["Jupiter",2.8,.2,"#d9a066",.12]];
+function model(k,t){
+ if(k==0){const o=[],b=1+.06*Math.sin(t*5)**3;for(let l=0;l<7;l++){const z=(l-3)*.13,sc=1-Math.abs(l-3)*.09;for(let i=0;i<70;i++){const a=i/70*6.283,x=16*Math.sin(a)**3,y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));o.push({p:[x/9*sc*b,(y+3)/9*sc*b,z*b],r:.028,c:l%2?"#e0414f":"#ff7a85"})}}return{o}}
+ if(k==1){const o=[{p:[0,0,0],r:.32,c:"#ffcc33",l:"Sun"}];PL.forEach(p=>{const a=t*p[4]*2;o.push({p:[Math.cos(a)*p[1],0,Math.sin(a)*p[1]],r:p[2],c:p[3],l:p[0]})});return{o}}
+ const w=Math.sin(t*3)*.02,o=[{p:[0,-.2,0],r:.3,c:"#e0414f",l:"O"},{p:[-.62+w,.35,0],r:.18,c:"#f2f2f2",l:"H"},{p:[.62-w,.35,0],r:.18,c:"#f2f2f2",l:"H"}];return{o,ln:[[0,1],[0,2]]}}
+function drawAR(t){const w=arc.clientWidth,h=340,cx=w/2,cy=h/2,s=Math.min(w,h)*.3;ax.clearRect(0,0,w,h);const m=model(+$("#mod").value,t),pr=m.o.map(q=>P(q.p,rx,ry,s,cx,cy));
+ (m.ln||[]).forEach(([a,b])=>{ax.strokeStyle="#aaa";ax.lineWidth=5;ax.beginPath();ax.moveTo(pr[a][0],pr[a][1]);ax.lineTo(pr[b][0],pr[b][1]);ax.stroke()});
+ m.o.map((q,i)=>({q,p:pr[i]})).sort((a,b)=>b.p[2]-a.p[2]).forEach(({q,p})=>{ax.fillStyle=q.c;ax.beginPath();ax.arc(p[0],p[1],Math.max(1.5,q.r*s*p[3]),0,6.283);ax.fill();if(q.l){ax.fillStyle="#fff";ax.font="12px system-ui";ax.fillText(q.l,p[0]+q.r*s*p[3]+4,p[1]+4)}})}
+arc.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;arc.setPointerCapture(e.pointerId)};arc.onpointerup=()=>drag=false;
+arc.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-lx)*.01;rx+=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY;auto=false};
+$("#mod").onchange=()=>{$("#arinfo").textContent=INFO[$("#mod").value]};$("#arinfo").textContent=INFO[0];
+$("#cam").onclick=async()=>{const v=$("#vid");if(!v.hidden){v.srcObject?.getTracks().forEach(t=>t.stop());v.hidden=true;$("#arw").classList.add("dark");return}
+ try{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});v.hidden=false;v.play();$("#arw").classList.remove("dark")}catch(e){$("#arinfo").textContent="Camera isn’t available here — the 3D model still works."}};
+
+/* ---------- VR World ---------- */
+const vrc=$("#vrc"),vx=vrc.getContext("2d");let yaw=0,pitch=0,stereo=false,vd=false,vlx=0,vly=0;
+const rocks=[];for(let i=0;i<40;i++){const a=(i*2.399)%6.283,d=4+(i*7.3)%14;rocks.push([Math.sin(a)*d,Math.cos(a)*d,.15+(i%5)*.12])}
+const stars=[];for(let i=0;i<80;i++)stars.push([(i*2.7)%6.283,(i*37%100)/100]);
+const HOT=[["Olympus Mons",0.9,"The tallest volcano in the solar system — nearly three times the height of Everest."],["Dry river valley",-1.4,"Valleys like this suggest liquid water once flowed on Mars."],["Rover landing site",3.0,"Rovers study rocks here to learn if Mars could ever have supported life."]];
+function sizeVR(){fit(vrc,340)}
+function eye(x0,w,h,off){vx.save();vx.beginPath();vx.rect(x0,0,w,h);vx.clip();const cx=x0+w/2,F=w*.8,hz=h*.5+pitch;
+ let g=vx.createLinearGradient(0,0,0,hz);g.addColorStop(0,"#0b0d1c");g.addColorStop(1,"#c2724a");vx.fillStyle=g;vx.fillRect(x0,0,w,hz);vx.fillStyle="#8e4a2c";vx.fillRect(x0,hz,w,h);
+ vx.fillStyle="#fff";stars.forEach(s=>{let a=s[0]-yaw;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1)vx.fillRect(cx+a*F,hz*s[1]*.7,2,2)});
+ const T=(x,y,z)=>{const c=Math.cos(-yaw),n=Math.sin(-yaw),X=x*c+z*n-off,Z=-x*n+z*c;return Z>.3?[cx+X/Z*F,hz+y/Z*F,Z]:null};
+ vx.strokeStyle="rgba(255,200,160,.25)";for(let i=-10;i<=10;i+=2){let a=T(i,1.2,1),b=T(i,1.2,22);if(a&&b){vx.beginPath();vx.moveTo(a[0],a[1]);vx.lineTo(b[0],b[1]);vx.stroke()}}
+ rocks.forEach(r=>{const p=T(r[0],1.2,r[1]);if(p){vx.fillStyle="#5c2e1a";vx.beginPath();vx.arc(p[0],p[1]-r[2]*F/p[2]*.5,r[2]*F/p[2],0,6.283);vx.fill()}});
+ HOT.forEach(hp=>{const p=T(Math.sin(hp[1])*8,-.8,Math.cos(hp[1])*8);if(p){vx.fillStyle="rgba(255,255,255,.9)";vx.beginPath();vx.arc(p[0],p[1],10+4*Math.sin(Date.now()/300),0,6.283);vx.fill();vx.fillStyle="#fff";vx.font="12px system-ui";vx.fillText(hp[0],p[0]+16,p[1]+4)}});
+ vx.restore()}
+function drawVR(){const w=vrc.clientWidth,h=340;if(stereo){eye(0,w/2,h,.12);eye(w/2,w/2,h,-.12);vx.fillStyle="#000";vx.fillRect(w/2-1,0,2,h)}else eye(0,w,h,0);
+ let n=null;HOT.forEach(hp=>{let a=hp[1]-yaw;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<.22)n=hp});$("#vrinfo").textContent=n?n[0]+": "+n[2]:"You are standing on Mars. Look around."}
+vrc.onpointerdown=e=>{vd=true;vlx=e.clientX;vly=e.clientY;vrc.setPointerCapture(e.pointerId)};vrc.onpointerup=()=>vd=false;
+vrc.onpointermove=e=>{if(!vd)return;yaw-=(e.clientX-vlx)*.006;pitch=Math.max(-60,Math.min(60,pitch+(e.clientY-vly)*.4));vlx=e.clientX;vly=e.clientY};
+$("#st").onclick=()=>{stereo=!stereo;$("#st").textContent=stereo?"🖥 Normal view":"🥽 Cardboard mode"};
+$("#mo").onclick=async()=>{try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=="granted")return;addEventListener("deviceorientation",e=>{if(e.alpha!=null)yaw=-e.alpha*Math.PI/180});$("#vrinfo").textContent="Motion on — turn your body to look around."}catch(e){$("#vrinfo").textContent="Motion sensors aren’t available on this device."}};
+
+/* ---------- Life skills ---------- */
+const SC=[
+{n:"🚦 Crossing the road",s:[
+ {t:"You reach the kerb and cars are passing. What do you do first?",o:["Run across quickly","Stop at the kerb and look both ways","Close your eyes and walk"],a:1,f:"Stopping first gives you time to see everything."},
+ {t:"The road looks clear, but you hear a motorbike coming. What next?",o:["Wait until it passes, then look again","Cross right now","Call a friend across"],a:0,f:"Sounds can warn us before we can see. Waiting is smart."},
+ {t:"The signal shows a green walking figure. How do you cross?",o:["Run diagonally","Stop in the middle","Walk steadily on the crossing"],a:2,f:"Steady steps, on the marked crossing, keep you visible and safe."}]},
+{n:"🛒 Shopping and money",s:[
+ {t:"You want a notebook that costs ₹40. You have a ₹50 note. What do you do at the counter?",o:["Hand over the ₹50 note and wait for change","Leave the money and walk away","Ask for it for free"],a:0,f:"Paying and waiting for your change is how shopping works."},
+ {t:"The cashier gives you ₹10 back. Is that right?",o:["No, I should get ₹20","Yes, ₹50 − ₹40 = ₹10","I can’t tell, so I’ll leave"],a:1,f:"Checking your change is a good habit. You can always ask for help too."},
+ {t:"You are not sure which shelf has notebooks. What can you do?",o:["Politely ask a staff member","Take something from any shelf","Leave without asking"],a:0,f:"Asking for help is a strength, and shop staff are happy to help."}]},
+{n:"👋 Introducing yourself",s:[
+ {t:"You meet a new classmate. How can you start?",o:["Say nothing and look away","Smile and say, “Hi, I’m ___. What’s your name?”","Walk straight past"],a:1,f:"A simple greeting and a name is a perfect start."},
+ {t:"They say their name and ask what you like. What can you share?",o:["One thing I enjoy, like music or drawing","Nothing at all","Everything about me, very fast"],a:0,f:"Sharing one thing at a time keeps the chat comfortable."},
+ {t:"You need a break because it feels loud. What can you say?",o:["Nothing, and just run","“I need a short break. I’ll be back.”","Shout at everyone"],a:1,f:"Telling people what you need is a great skill. Breaks are always okay."}]}];
+let cs=0,si=0,done=0;
+SC.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.n;$("#sc").appendChild(o)});
+function say(t){if($("#snd").checked&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+function sim(fbk){const S=SC[cs].s,box=$("#sim");box.innerHTML="";box.style.filter="brightness("+$("#br").value/100+")";
+ const dots=document.createElement("div");dots.className="dots";S.forEach((_,i)=>{const d=document.createElement("i");if(i<si)d.className="d";dots.appendChild(d)});box.appendChild(dots);
+ if(si>=S.length){const p=document.createElement("p");p.textContent="🌟 You completed “"+SC[cs].n.slice(3)+"”. Well done! Practise again whenever you like.";box.appendChild(p);const b=document.createElement("button");b.className="b";b.textContent="Practise again";b.onclick=()=>{si=0;sim()};box.appendChild(b);say("Well done!");return}
+ const st=S[si],p=document.createElement("p");p.style.fontWeight="600";p.textContent=st.t;box.appendChild(p);say(st.t);
+ if(+$("#cx").value===3){const n=document.createElement("small");n.textContent="🔊 Busy around you: people talking, announcements, traffic noise…";box.appendChild(n)}
+ let idx=st.o.map((_,i)=>i);if(+$("#cx").value===1)idx=idx.filter(i=>i===st.a||i===idx.find(j=>j!==st.a));
+ idx.forEach(i=>{const b=document.createElement("button");b.className="opt";b.textContent=st.o[i];b.onclick=()=>{if(i===st.a){si++;sim(st.f)}else sim("That’s okay — let’s look again together. Take your time.")};box.appendChild(b)});
+ if(fbk){const f=document.createElement("div");f.className="fb";f.textContent=fbk;box.appendChild(f)}}
+$("#sc").onchange=()=>{cs=+$("#sc").value;si=0;sim()};$("#br").oninput=()=>sim();$("#cx").onchange=()=>sim();sim();
+
+/* ---------- loop ---------- */
+function loop(t){if($("#ar").classList.contains("on")){if(auto)ry+=.008;fit(arc,340);drawAR(t/1000)}
+ if($("#vr").classList.contains("on")){sizeVR();drawVR()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

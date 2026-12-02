@@ -1,0 +1,41 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      MODEL_BASE_URL: http://model:8000/v1
+      MODEL_API_KEY: ${MODEL_API_KEY:?Copy .env.example to .env and set MODEL_API_KEY}
+      MODEL_NAME: ${MODEL_NAME:-ymira-tutor}
+      WEB_DIR: /app/web
+    ports:
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:8000:8000"
+    depends_on:
+      - model
+    restart: unless-stopped
+  model:
+    image: vllm/vllm-openai:v0.11.0
+    command:
+      - --model
+      - ${MODEL_ID:-Qwen/Qwen2.5-7B-Instruct-AWQ}
+      - --served-model-name
+      - ${MODEL_NAME:-ymira-tutor}
+      - --api-key
+      - ${MODEL_API_KEY:?Copy .env.example to .env and set MODEL_API_KEY}
+      - --max-model-len
+      - "4096"
+      - --gpu-memory-utilization
+      - "0.9"
+      - --disable-log-requests
+    volumes:
+      - model-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+volumes:
+  model-cache:
